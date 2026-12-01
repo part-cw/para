@@ -24,7 +24,7 @@ const ValidationSummary: React.FC<ValidationSummaryProps> = ({
   variant = 'error',
   initiallyExpanded = false
 }) => {
-  const [isExpanded, setIsExpanded] = useState(initiallyExpanded);
+  const [isExpanded, setIsExpanded] = useState(true);
 
 
   // Don't render if no errors
@@ -102,14 +102,10 @@ const ValidationSummary: React.FC<ValidationSummaryProps> = ({
     marginBottom: 4,
   };
 
-  const toggleExpanded = () => {
-    setIsExpanded(!isExpanded);
-  };
-
  return (
     <View style={[defaultContainerStyle, containerStyle]}>
       <TouchableOpacity 
-        onPress={toggleExpanded}
+        // onPress={toggleExpanded}
         style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'  }}
         activeOpacity={0.7}
       >
@@ -128,11 +124,11 @@ const ValidationSummary: React.FC<ValidationSummaryProps> = ({
           </Text>
         </View>
 
-        <Icon 
+        {/* <Icon 
           source={isExpanded ? 'chevron-up' : 'chevron-down'}
           size={24}
           color={variantColors.textColor}
-        />
+        /> */}
       </TouchableOpacity>
       
       {isExpanded && (
