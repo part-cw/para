@@ -445,10 +445,10 @@ isOpen: controlledIsOpen,
             <View style={styles.iconContainer}>
          { showClearIcon &&
                 <IconButton
-                  icon="close-circle-outline"
+                  icon="close"
                   size={25}
                   style={styles.clearIcon}
-                  iconColor="rgb(234, 150, 150)"
+                  iconColor="rgb(165, 165, 165)"
                   onPress={(e) => {
                     e.stopPropagation();
                     handleClear();
