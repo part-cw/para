@@ -10,7 +10,7 @@ import { formatText } from '@/src/utils/inputValidator';
 import { toDisplayConditionValue, toStoredConditionValue } from '@/src/utils/medicalConditionDisplay';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Card, IconButton, Text, TextInput, useTheme } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -36,8 +36,7 @@ export default function MedicalConditionsScreen() {
         malnutritionStatus,
         sickYoungInfant,
      otherChronicIllness,
-        isUnderSixMonths, 
-        hivStatus
+        isUnderSixMonths
     } = patientData
     // Standard options for most conditions, exceptions use the others below
     const conditionOptions = [
@@ -144,7 +143,6 @@ export default function MedicalConditionsScreen() {
 
         return chronicIllnessOptions;
     };
-
     
     // Don't render until data is loaded
     if (!isDataLoaded) {
@@ -168,43 +166,36 @@ export default function MedicalConditionsScreen() {
                             ‘unsure’ where applicable</Text>
                     </Card.Content>
                 </Card>
+                <View> 
                 
-                <View style = {{flexDirection: 'row', alignItems: 'center'}}>
-                    <TextInput 
-                        label={isUnderSixMonths ? "Growth Status" : "Nutritional Status"}
-                        mode="flat" 
-                        value={
-                            malnutritionStatus === 'moderate' ? 'Moderate Acute Malnourished' :
-                            malnutritionStatus === 'severe' ? 'Severe Acute Malnourished' :
-                            malnutritionStatus ? formatText(malnutritionStatus) : ''
-                        }
-                        style={{flex: 1}}
-                        disabled />
+                <View style={{ flexDirection: 'row', marginRight: 10, marginLeft: 10, alignItems: 'center'}}>
+                    <Text style={{ fontWeight: 'bold'}}>{isUnderSixMonths ? "Growth Status" : "Nutritional Status"}:</Text>
+                    <Text style={{marginLeft: 10}}>{malnutritionStatus === 'moderate' ? 'Moderate Acute Malnourished' :
+                                            malnutritionStatus === 'severe' ? 'Severe Acute Malnourished' :
+                                            malnutritionStatus ? formatText(malnutritionStatus) : ''}</Text>
                     <IconButton
                         icon="help-circle-outline"
                         size={20}
                         iconColor={colors.primary}
                         onPress={() => {
-                        alert(isUnderSixMonths ? 'Growth status is based on WAZ (weight-for-age z-score), or set to Severe if edematous malnutrition (Kwashiorkor) is present.' : 'Nutritional status is based on MUAC and WAZ, or set to Severe if edematous malnutrition (Kwashiorkor) is present. The more severe result is applied.');
+                        Alert.alert('Information', isUnderSixMonths ? 'Growth status is based on WAZ (weight-for-age z-score), or set to Severe if edematous malnutrition (Kwashiorkor) is present.' : 'Nutritional status is based on MUAC and WAZ, or set to Severe if edematous malnutrition (Kwashiorkor) is present. The more severe result is applied.');
                         }}
                     />
                 </View>
-                
-               <View style = {{flexDirection: 'row', alignItems: 'center', marginBottom: 8}}>
-                    <TextInput 
-                        label="Sick young infant" 
-                        mode="flat" 
-                        value={sickYoungInfant ? 'Yes' : 'No'}
-                        style={{flex: 1}}
-                        disabled />
+            
+        
+                <View style={{ flexDirection: 'row', marginRight: 10, marginLeft: 10, alignItems: 'center'}}>
+                    <Text style={{ fontWeight: 'bold'}}>Sick Young Infant:</Text>
+                    <Text style={{marginLeft: 10, paddingTop: 0}}>{sickYoungInfant ? 'Yes' : 'No'}</Text>
                     <IconButton
-                        icon="help-circle-outline"
-                        size={20}
-                        iconColor={colors.primary}
-                        onPress={() => {
-                        alert("Applies to infants less than 28 days old. \nAutomatically determined based on patient's age");
-                        }}
-                    />
+                icon="help-circle-outline"
+                size={20}
+                iconColor={colors.primary}
+                onPress={() => {
+                Alert.alert('Information', `Applies to infants less than 28 days old. \nAutomatically determined based on patient's age.`);
+                }}
+                />
+                </View>
                 </View>
                 
                 <SearchableDropdown 
