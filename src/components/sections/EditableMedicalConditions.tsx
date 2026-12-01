@@ -1,5 +1,5 @@
 import { Modal, TouchableOpacity, View } from "react-native";
-import { Button, Text, TextInput } from 'react-native-paper';
+import { Button, Text, TextInput, IconButton } from 'react-native-paper';
 import { PatientData } from "../../contexts/PatientData";
 import { useMedicalConditionsManager } from "../../hooks/useMedicalConditionsManager";
 import { IStorageService } from "../../services/StorageService";
@@ -49,6 +49,7 @@ export const MedicalConditionsSection: React.FC<MedicalConditionsSectionProps>  
         setEditedSepsis,
         setEditedMeningitis,
         setEditedOtherChronicIllness,
+        setEditedChronicIllness,
         setShowOtherChronicIllnessModal,
         handleUpdateMedicalCondition,
         handleChronicIllnessChange,
@@ -96,6 +97,12 @@ export const MedicalConditionsSection: React.FC<MedicalConditionsSectionProps>  
         return chronicIllnessOptions;
     };
 
+    const closeOtherChronicIllnessModal = () => {
+        setShowOtherChronicIllnessModal(false);
+        setEditedOtherChronicIllness('');
+        setEditedChronicIllness(patientData.chronicIllnesses ?? []);
+    };
+
     return (
         <>
             {/* Chronic Illness modal */}
@@ -103,13 +110,21 @@ export const MedicalConditionsSection: React.FC<MedicalConditionsSectionProps>  
                 visible={showOtherChronicIllnessModal}
                 transparent={true}
                 animationType="fade"
-                onRequestClose={() => setShowOtherChronicIllnessModal(false)}
+                onRequestClose={() => closeOtherChronicIllnessModal()}
             >
                 <View style={Styles.modalOverlay}>
                     <View style={Styles.modalContentWrapper}>
-                        <Text style={[Styles.modalHeader, {color: colors.primary}]}>
-                            Add Chronic Conditions
-                        </Text>
+                        <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}> 
+                            <Text style={[Styles.modalHeader, {color: colors.primary, marginBottom: 0}]}>
+                                Add Chronic Conditions
+                            </Text>
+                            <IconButton
+                                icon="close"
+                                size={20}
+                                iconColor={colors.primary}
+                                onPress={() => {closeOtherChronicIllnessModal()}}
+                            />
+                        </View> 
 
                         <Text style={[Styles.modalText]}>
                             {"Enter one or multiple conditions separated by commas, then click 'Update'."}
@@ -455,4 +470,8 @@ export const MedicalConditionsSection: React.FC<MedicalConditionsSectionProps>  
             )}
         </>
     )
+}
+
+function useEffect(arg0: () => void, arg1: (string[] | undefined)[]) {
+    throw new Error("Function not implemented.");
 }
