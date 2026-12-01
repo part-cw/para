@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { IconButton, useTheme } from 'react-native-paper';
+import { Button, IconButton, useTheme } from 'react-native-paper';
 
 
 type EditGroupProps = {
@@ -45,24 +45,25 @@ export function EditGroup({
                     {fieldValue}
                 </Text>
 
-                <View style={{ width: 32, alignItems: 'center' }}>
-                  {canEdit === true && (
-                   <IconButton
-                          icon='lead-pencil'
-                          iconColor={colors.primary}
-                          size={20}
-                          onPress={() => {
-                            const newValue = !showEdit;
-                            if (isExpanded !== undefined) {
-                              onToggle?.(newValue);
-                            } else {
-                              setInternalShowEdit(newValue);
-                            }
-                          }}
-                          style={{ margin: 0 }}
-                      />
-                  )}
-                </View>
+                <View style={{ alignItems: 'center' }}>
+                {canEdit === true && (
+                  <Button
+                    icon="lead-pencil"
+                    textColor={colors.primary}
+                    compact
+                    onPress={() => {
+                      const newValue = !showEdit;
+                      if (isExpanded !== undefined) {
+                        onToggle?.(newValue);
+                      } else {
+                        setInternalShowEdit(newValue);
+                      }
+                    }}
+                  >
+                    Edit
+                  </Button>
+                )}
+              </View>
             </View>
 
             { showEdit === true &&
