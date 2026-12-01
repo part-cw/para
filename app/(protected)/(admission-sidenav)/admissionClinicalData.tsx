@@ -391,18 +391,18 @@ export default function AdmissionClinicalDataScreen() {
     };
 
     const durationOptions = [
-        { value: 'Less than 48 hours', key: '<48h' },
-        { value: '48 hours to 7 days', key: '48h-7d' },
-        { value: '7 days to 1 month', key: '7d-1mo' },
-        { value: 'More than 1 month', key: '>1mo' }
+        { label: 'Less than 48 hours', value: 'Less than 48 hours' },
+        { label: '48 hours to 7 days', value: '48 hours to 7 days' },
+        { label: '7 days to 1 month', value: '7 days to 1 month' },
+        { label: 'More than 1 month', value: 'More than 1 month' }
     ];
 
     const hospitalizationOptions = [
-    { value: 'Never', key: 'never' },
-    { value: 'Less than 7 days ago', key: '<7d' },
-    { value: '7 days to 1 month ago', key: '7d-1mo' },
-    { value: '1 month to 1 year ago', key: '1mo-1y' },
-    { value: 'More than 1 year ago', key: '>1y' }];
+    { label: 'Never', value: 'Never' },
+    { label: 'Less than 7 days ago', value: 'Less than 7 days ago' },
+    { label: '7 days to 1 month ago', value: '7 days to 1 month ago' },
+    { label: '1 month to 1 year ago', value: '1 month to 1 year ago' },
+    { label: 'More than 1 year ago', value: 'More than 1 year ago' }];
 
 
     const hivUnknownWarning = 'Risk scores cannot be accurately calculated unless a positive or negative HIV status is confirmed.'
@@ -435,14 +435,12 @@ export default function AdmissionClinicalDataScreen() {
                                 // }
                             >
                                 <View style={Styles.accordionContentWrapper}>
-                                    <SearchableDropdown 
-                                        data={durationOptions} 
-                                        label={`${displayNames['illnessDuration']} (required)`}
-                                        placeholder='select option below'
-                                        onSelect={(item) => updatePatientData({ illnessDuration: item.value })}
-                                        value={illnessDuration}
-                                        search={false}
-                                    />
+                                    <Text style={[Styles.accordionSubheading, {fontWeight: 'bold'}]}>{displayNames['illnessDuration']} <Text style={Styles.required}>*</Text></Text>
+                                    <RadioButtonGroup
+                                        options={durationOptions} 
+                                        selected={illnessDuration || null} 
+                                        onSelect={(value) => updatePatientData({ illnessDuration: value })} >
+                                    </RadioButtonGroup>
 
                                     {isNeonate &&
                                         <View>
@@ -619,14 +617,12 @@ export default function AdmissionClinicalDataScreen() {
                                 left={props => <List.Icon {...props} icon="history" />}
                             >
                                 <View style={Styles.accordionContentWrapper}>
-                                    <SearchableDropdown 
-                                        data={hospitalizationOptions} 
-                                        label={'Last Hospitalized (required)'}
-                                        placeholder='select option below' 
-                                        onSelect={(item) => updatePatientData({ lastHospitalized: item.value })}
-                                        value={lastHospitalized}
-                                        search={false}
-                                    />
+                                    <Text style={[Styles.accordionSubheading, {fontWeight: 'bold'}]}>{displayNames['lastHospitalized']} <Text style={Styles.required}>*</Text></Text>
+                                    <RadioButtonGroup
+                                        options={hospitalizationOptions} 
+                                        selected={lastHospitalized || null} 
+                                        onSelect={(value) => updatePatientData({ lastHospitalized: value })} >
+                                    </RadioButtonGroup>
                                     <Text style={[Styles.accordionSubheading, {fontWeight: 'bold', marginBottom: -5}]}>HIV Status <Text style={Styles.required}>*</Text></Text>
                                     <Text>{displayNames['hivQuestion']}</Text>
                                     <RadioButtonGroup 
@@ -825,7 +821,6 @@ export default function AdmissionClinicalDataScreen() {
                                 left={props => <List.Icon {...props} icon="head-cog-outline" />}
                             >
                                 <View style={Styles.accordionContentWrapper}>
-
                                     <SearchableDropdown
                                         data={[
                                             { value: 'Alert', key: 'alert' },
