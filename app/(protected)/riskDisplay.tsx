@@ -16,6 +16,7 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Button, useTheme } from 'react-native-paper';
+import { ProgressBar } from '@/src/components/ProgressBar';
 
 
 export default function RiskDisplay() {
@@ -171,6 +172,7 @@ export default function RiskDisplay() {
       ? 
       <View style={{flex: 1, backgroundColor: 'white'}}>
         <ScrollView contentContainerStyle={{ paddingTop: 0, paddingHorizontal: 0}}>
+          <ProgressBar total={discharge ? 3 : 7} current={discharge ? 2 : 7} />
           {/* Header */}
           <View style={[Styles.pageHeaderContainer]}>
             <Text style={[Styles.pageHeaderTitle ]}>

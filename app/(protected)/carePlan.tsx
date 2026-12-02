@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Button, useTheme } from 'react-native-paper';
+import { ProgressBar } from '@/src/components/ProgressBar';
 
 export default function CarePlan() {
   const { colors } = useTheme();
@@ -62,6 +63,7 @@ export default function CarePlan() {
   return (
     <View style={{ flex: 1, backgroundColor: 'white' }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+        <ProgressBar total={3} current={3} />
         {/* Header */}
         <View style={[Styles.pageHeaderContainer]}>
           <Text style={[Styles.pageHeaderTitle]}>Suggested Care Plan</Text>

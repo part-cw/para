@@ -4,6 +4,7 @@ import RadioButtonGroup from '@/src/components/RadioButtonGroup';
 import SearchableDropdown from '@/src/components/SearchableDropdown';
 import ValidatedTextInput, { INPUT_TYPES } from '@/src/components/ValidatedTextInput';
 import ValidationSummary from '@/src/components/ValidationSummary';
+import { ProgressBar } from '@/src/components/ProgressBar';
 import { useConfig } from '@/src/contexts/ConfigContext';
 import { usePatientData } from '@/src/contexts/PatientDataContext';
 import { useValidation } from '@/src/contexts/ValidationContext';
@@ -262,6 +263,7 @@ export default function PatientInformationScreen() {
                     automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'} // true only in iOS
                     showsVerticalScrollIndicator={false}
                 >
+                    <ProgressBar total={7} current={1} /> 
                     {/* Patient ID Section */}
                     <Text style={Styles.sectionHeader}>Patient ID</Text>
                     <TextInput

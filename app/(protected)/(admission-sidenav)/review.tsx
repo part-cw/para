@@ -14,6 +14,7 @@ import { Alert, Platform, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Button, Card, List, Text, useTheme } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ProgressBar } from '@/src/components/ProgressBar';
 
 // HELPERS AND RESUABLE CARDS
 export const InfoCard = () => (
@@ -351,6 +352,7 @@ export default function ReviewScreen() {
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }}>
             <ScrollView contentContainerStyle={{ padding: 20 }}>
+                <ProgressBar total={7} current={6} />
                 <InfoCard />
 
                 <View style={Styles.accordionListWrapper}>

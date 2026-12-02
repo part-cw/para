@@ -27,6 +27,7 @@ import { Button, Card, IconButton, List, Text, TextInput, useTheme } from "react
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useConfig } from '@/src/contexts/ConfigContext';
 import { sendToEchis } from '@/src/services/fhir/sendToEchis';
+import { ProgressBar } from '@/src/components/ProgressBar';
 
 
 export default function DischargeDataScreen() {
@@ -739,6 +740,7 @@ export default function DischargeDataScreen() {
 
         return (
             <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+                <ProgressBar total={3} current={1}/>
                 <NeonatalJaundiceModal
                     showModal={showNeonatalJaundiceModal}
                     onRequestClose={() => null} // TODO figure out what to do here

@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Text, useTheme } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ProgressBar } from '@/src/components/ProgressBar';
 
 
 // TODO - confirm these are still issues:
@@ -34,6 +35,7 @@ export default function VHTReferralScreen() {
     return (
         <SafeAreaView style={{flex: 1, backgroundColor: 'white'}}>
             <ScrollView contentContainerStyle={{ padding: 20 }}>
+                <ProgressBar total={7} current={4} /> 
                 <VHTReferralSection
                     village={patientData.village}
                     subvillage={patientData.subvillage}

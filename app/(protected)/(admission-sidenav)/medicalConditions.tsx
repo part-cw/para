@@ -14,6 +14,7 @@ import { Alert, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Card, IconButton, Text, TextInput, useTheme } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ProgressBar } from '@/src/components/ProgressBar';
 
 export default function MedicalConditionsScreen() {
     const { colors } = useTheme();
@@ -157,6 +158,7 @@ export default function MedicalConditionsScreen() {
         <SafeAreaView style={{flex: 1, backgroundColor: 'white'}}>
             {/* <DebugStack/> */}
             <ScrollView contentContainerStyle={{ padding: 20, gap: 12 }}>
+                <ProgressBar total={7} current={3} /> 
                 <Card style={Styles.cardWrapper}>
                     <Card.Content>
                         <Text variant="bodyLarge">

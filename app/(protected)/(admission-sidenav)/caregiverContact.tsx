@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Text, useTheme } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ProgressBar } from '@/src/components/ProgressBar';
 
 // Note: did not use ValidationContext to get screen errors becuase don't want to affect side nav
 
@@ -39,6 +40,7 @@ export default function CaregiverContactScreen() {
     return (
         <SafeAreaView style={{flex: 1, backgroundColor: 'white'}}>
             <ScrollView contentContainerStyle={{ padding: 20, gap: 8 }}>
+                <ProgressBar total={7} current={5} /> 
                 <CaregiverContactSection
                     caregiverName={caregiverName}
                     caregiverTel={caregiverTel}
