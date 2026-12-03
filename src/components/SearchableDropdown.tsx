@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Animated,
   Easing,
@@ -44,6 +44,7 @@ interface SearchableDropdownProps {
   isOpen?: boolean;
   onToggle?: (isOpen: boolean) => void; 
   showClearIcon?: boolean;
+  alphabeticalOrder?: boolean;
 }
 
 const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
@@ -63,7 +64,8 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
   isOpen: controlledIsOpen,
   onToggle,
   showClearIcon: showClearIconProp = true,
-  allowAddNew = true
+  allowAddNew = true, 
+  alphabeticalOrder = true
 }) => {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -210,6 +212,18 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
     }
   
   };
+
+  // Alphabetical, case-insensitive; copy first so state/props aren't mutated
+  const sortedData = useMemo(
+    () =>
+      [...filteredData].sort((a, b) =>
+        a.value.localeCompare(b.value, undefined, {
+          sensitivity: 'base',
+          numeric: true,
+        })
+      ),
+    [filteredData]
+  );
 
   // TODO add callback to all handlers??
   
@@ -486,9 +500,9 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
                 nestedScrollEnabled={true}
               >
                 {
-                  (filteredData.length > 0) 
+                  (alphabeticalOrder ? sortedData.length > 0 : filteredData.length > 0)
                   ? 
-                    filteredData.map((item) => (
+                    (alphabeticalOrder ? sortedData : filteredData).map((item) => (
                       <TouchableOpacity
                         key={item.key}
                         style={styles.dropdownItem}

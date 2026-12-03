@@ -207,6 +207,7 @@ export default function MedicalConditionsScreen() {
                     onSelect={(item) => updatePatientData({ pneumonia: item.value })}
                     value={pneumonia}
                     search={false}
+                    alphabeticalOrder={false}
                 />
                 <SearchableDropdown 
                     data={conditionOptions}
@@ -215,6 +216,7 @@ export default function MedicalConditionsScreen() {
                     onSelect={(item) => updatePatientData({ severeAnaemia: item.value })}
                     value={anaemia}
                     search={false}
+                    alphabeticalOrder={false}
                 />
 
                 <SearchableDropdown 
@@ -224,6 +226,7 @@ export default function MedicalConditionsScreen() {
                     placeholder='select option below'
                     onSelect={(item) => updatePatientData({ diarrhea: item.value})}
                     search={false}
+                    alphabeticalOrder={false}
                 />
                 <SearchableDropdown 
                     label = {'Malaria'}
@@ -232,6 +235,7 @@ export default function MedicalConditionsScreen() {
                     placeholder='select option below'
                     onSelect={(item) => updatePatientData({ malaria: toStoredConditionValue(item.value) })}
                     search={false}
+                    alphabeticalOrder={false}
                 />
                 <SearchableDropdown 
                     label = {'Sepsis'}
@@ -240,6 +244,7 @@ export default function MedicalConditionsScreen() {
                     placeholder='select option below' 
                     onSelect = {(item) => updatePatientData({ sepsis: item.value })}
                     search={false}
+                    alphabeticalOrder={false}
                 />
                 <SearchableDropdown 
                     label = {'Meningitis/Encephalitis'}
@@ -248,6 +253,7 @@ export default function MedicalConditionsScreen() {
                     placeholder='select option below'
                     onSelect = {(item) => updatePatientData({ meningitis_encephalitis: toStoredConditionValue(item.value) })}
                     search={false}
+                    alphabeticalOrder={false}
                 />
                 <View style={{marginRight: 10, marginLeft: 10, marginTop: -10}}>
                    <Text style={[Styles.accordionSubheading, {fontWeight: 'bold'}]}>Chronic Conditions <Text style={Styles.required}>*</Text></Text>
