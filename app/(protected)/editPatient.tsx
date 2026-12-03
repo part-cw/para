@@ -91,9 +91,6 @@ export default function EditPatientRecord() {
         }
     };
 
-    /**
-     * TODO: implement re-admit workflow (retain prev info to save time for users) 
-     */
     const handleUpdateDob = () => {
         // calculate new age values - use admission start time for age calculation 
         const admissionDate = new Date(patientData.admissionStartedAt as string);
@@ -274,12 +271,6 @@ export default function EditPatientRecord() {
             <Text style={{ flex: 2, fontSize: 16 }}>{value || 'Not provided'}</Text>
         </View>
     );
-
-    // show recuclating risk screen OR snackbar
-    if (recalculating) {
-        // TODO
-        return;
-    }
 
     // retrurns a loading screen with spinner
     if (loading) {

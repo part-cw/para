@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
   },
   footerButtons: {
     flexDirection: 'row',
-    justifyContent: 'space-evenly',  // TODO
+    justifyContent: 'space-evenly',  
     marginTop: 12,
   },
   iconButton: {

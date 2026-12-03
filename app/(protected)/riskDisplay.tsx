@@ -261,7 +261,6 @@ export default function RiskDisplay() {
             
             <Text style={{fontSize: 16, fontWeight: 'bold', margin: 10}}>{!discharge ? 'Admission Targeted Medical Conditions' : 'Discharge Targeted Medical Conditions'}</Text>
             
-            {/* TODO - map conditions to interventions */}
             <RiskCard
                 title={getTotalConditionsCount() > 0 ? 'Relevant Morbidities' : 'No Conditions Recorded'}
                 expandable={conditionsData.hasMore} // expands if more than 3 conditions
@@ -294,7 +293,6 @@ export default function RiskDisplay() {
                       
                       {/* Show count of additional conditions */}
                       {!isConditionsExpanded && conditionsData.hasMore && (
-                        // <TouchableOpacity onPress={() => setIsConditionsExpanded(true)}>
                           <Text style={{ 
                             fontSize: 14, 
                             fontStyle: 'italic', 
@@ -304,7 +302,6 @@ export default function RiskDisplay() {
                           }}>
                             +{conditionsData.hiddenCount} more condition{conditionsData.hiddenCount > 1 ? 's' : ''}
                           </Text>
-                        // </TouchableOpacity>
                       )}
                     </View>
                   )
