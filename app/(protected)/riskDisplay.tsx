@@ -208,54 +208,55 @@ export default function RiskDisplay() {
                         {' '}= {reportedLevel.mortalityRisk}%
                       </Text>
                     }
+                    <View style={{ alignSelf: 'stretch', margin: 20, justifyContent: 'center', alignItems: 'center' }}>
+                      <Text style={{ fontSize: 14, fontWeight: 'bold', letterSpacing: 1, marginBottom: 8 }}>
+                        TOP PREDICTORS
+                      </Text>
+                      {topPredictors.length === 0 ? (
+                        <Text style={{ fontSize: 14, fontStyle: 'italic', color: '#666' }}>
+                          Not available for this prediction
+                        </Text>
+                      ) : (
+                        topPredictors.map((predictor, index) => {
+                          const raisesRisk = predictor.contribution >= 0;
+                          const directionColor = raisesRisk ? '#d32f2f' : '#1b5e20';
+                          const directionText = raisesRisk ? 'increased risk' : 'decreased risk';
+
+                          return (
+                            <View
+                              key={`predictor-${index}`}
+                              style={{ alignItems: 'flex-start', flexDirection: 'row', marginBottom: 6 }}
+                            >
+                              <Text style={{ fontSize: 15, lineHeight: 22, flexShrink: 1 }}>
+                                {displayNames[predictor.name] || predictor.name}
+                                <Text style={{ color: directionColor }}> — {directionText}</Text>
+                              </Text>
+                              <MaterialIcons
+                                name={raisesRisk ? 'arrow-upward' : 'arrow-downward'}
+                                size={14}
+                                color={directionColor}
+                                style={{ marginRight: 8, marginTop: 5 }}
+                              />
+                            </View>
+                          );
+                        })
+                      )}
+                    </View>
+                      <Button
+                        style={{ alignSelf: 'center'}}
+                        mode="elevated"
+                        buttonColor={colors.tertiary}
+                        textColor={colors.onTertiary}
+                        onPress={() => setShowInterpretationModal(true)}
+                      >
+                        {riskCategory === 'Very High' ? 'More Information' : 'Elevate Risk Level'}
+                      </Button>
                   </View>
+                  
                 }
                 containerStyle={{alignItems: 'center'}}
                 expandable={false}
               >
-                <View style={{ alignSelf: 'stretch' }}>
-                  <Text style={{ fontSize: 14, fontWeight: 'bold', letterSpacing: 1, marginBottom: 8 }}>
-                    TOP PREDICTORS
-                  </Text>
-                  {topPredictors.length === 0 ? (
-                    <Text style={{ fontSize: 14, fontStyle: 'italic', color: '#666' }}>
-                      Not available for this prediction
-                    </Text>
-                  ) : (
-                    topPredictors.map((predictor, index) => {
-                      const raisesRisk = predictor.contribution >= 0;
-                      const directionColor = raisesRisk ? '#d32f2f' : '#1b5e20';
-                      const directionText = raisesRisk ? 'increased risk' : 'decreased risk';
-
-                      return (
-                        <View
-                          key={`predictor-${index}`}
-                          style={{ alignItems: 'flex-start', flexDirection: 'row', marginBottom: 6 }}
-                        >
-                          <Text style={{ fontSize: 15, lineHeight: 22, flexShrink: 1 }}>
-                            {displayNames[predictor.name] || predictor.name}
-                            <Text style={{ color: directionColor }}> — {directionText}</Text>
-                          </Text>
-                          <MaterialIcons
-                            name={raisesRisk ? 'arrow-upward' : 'arrow-downward'}
-                            size={14}
-                            color={directionColor}
-                            style={{ marginRight: 8, marginTop: 5 }}
-                          />
-                        </View>
-                      );
-                    })
-                  )}
-                </View>
-                <Button
-                  style={{ alignSelf: 'center', marginTop: 20 }}
-                  mode="elevated"
-                  buttonColor={colors.tertiary}
-                  textColor={colors.onTertiary}
-                  onPress={() => setShowInterpretationModal(true)}
-                >
-                  Elevate Risk Level
-                </Button>
               </RiskCard>
             
             <Text style={{fontSize: 16, fontWeight: 'bold', margin: 10}}>{!discharge ? 'Admission Targeted Medical Conditions' : 'Discharge Targeted Medical Conditions'}</Text>
