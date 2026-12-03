@@ -17,6 +17,7 @@ import { Button, SegmentedButtons, useTheme } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { sendToEchis } from '@/src/services/fhir/sendToEchis';
 import { usePatientData } from '@/src/contexts/PatientDataContext';
+import SearchableDropdown from '@/src/components/SearchableDropdown';
 
 type FilterType = 'all' | 'active' | 'discharged';
 
@@ -32,6 +33,7 @@ export default function PatientRecords() {
   const [filter, setFilter] = useState<FilterType>('all');
   const [filteredPatients, setFilteredPatients] = useState<PatientData[]>([]);
   const [videoModalVideos, setVideoModalVideos] = useState<CaregiverVideo[] | null>(null);
+  const [selectedID, setSelectedID] = useState<string | null>(null);
 
   const { patientData } = usePatientData();
 
@@ -252,6 +254,10 @@ export default function PatientRecords() {
     );
   }
 
+  const getName = (p: PatientData) => formatName(p.firstName, p.surname, p.otherName);
+  const selectedPatient = filteredPatients.find(p => p.patientId === selectedID);
+  const visiblePatients = selectedPatient ? [selectedPatient] : filteredPatients;
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView
@@ -289,7 +295,21 @@ export default function PatientRecords() {
           />
         </View>
 
-        {filteredPatients.map((p) => {
+        <View style={{ paddingHorizontal: 16, marginTop: 8 }}>
+          <SearchableDropdown
+            data={filteredPatients.map(p => ({
+              key: p.patientId as string,
+              value: getName(p),
+            }))}
+            label="Search for patient"
+            placeholder="Search for patient"
+            value={selectedPatient ? getName(selectedPatient) : ''}
+            onSelect={item => setSelectedID(item.key || null)}
+            allowAddNew={false}
+          />
+        </View>
+
+        {visiblePatients.map((p) => {
           const name = formatName(p.firstName, p.surname, p.otherName);
           const age = AgeCalculator.formatAge(p.ageInMonths as number);
           const ageDisplay = age && age.trim() ? `${age} old` : undefined;

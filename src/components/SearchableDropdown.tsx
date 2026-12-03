@@ -32,6 +32,7 @@ interface SearchableDropdownProps {
   label: string;
   onSelect: (selected: DropdownItem) => void;
   onAddItem?: (item: DropdownItem) => void;
+  allowAddNew?: boolean;
   value?: string;
   maxHeight?: number;
   style?: ViewStyle;
@@ -40,7 +41,7 @@ interface SearchableDropdownProps {
   formatter?: (value: string) => string; // TODO - remove formatter?
   showError?: boolean;
   keyboard?: KeyboardTypeOptions;
-isOpen?: boolean;
+  isOpen?: boolean;
   onToggle?: (isOpen: boolean) => void; 
   showClearIcon?: boolean;
 }
@@ -59,9 +60,10 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
   formatter,
   showError = true,
   keyboard = 'default',
-isOpen: controlledIsOpen,
+  isOpen: controlledIsOpen,
   onToggle,
   showClearIcon: showClearIconProp = true,
+  allowAddNew = true
 }) => {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -81,7 +83,7 @@ isOpen: controlledIsOpen,
   const showNoResults = isOpen && searchText.length > 0 && filteredData.length === 0;
   const showAddNew = showNoResults && !data.some(d => d.value.toLowerCase() === searchText.toLowerCase().trim()); // or use allData?
   const showFloatingLabel = isFocused || searchText.length > 0;
- const showClearIcon = showClearIconProp && (searchText.trim() !== '')
+  const showClearIcon = showClearIconProp && (searchText.trim() !== '')
   
   // TODO - show input error when close dropdown and invalid entry -- make sure searchText is not set
   // currently it only shows error message if click ok from keyboard or 'add'
@@ -324,7 +326,6 @@ isOpen: controlledIsOpen,
   const getBorderWidth = () => {
     return (isFocused || hasValidationError) ? 2 : 1;
   };
-  
 
   return (
     <View style={[styles.container, style]}>
@@ -498,7 +499,7 @@ isOpen: controlledIsOpen,
                       </TouchableOpacity>
                     ))
                   : 
-                   showAddNew ? 
+                   showAddNew && allowAddNew ? 
                   (
                 <TouchableOpacity
                   style={[styles.dropdownItem, styles.addNewItem]}
@@ -510,7 +511,9 @@ isOpen: controlledIsOpen,
                   </Text>
                 </TouchableOpacity>
               )
-                : null
+                : <Text style={[styles.dropdownItemText, { padding: 10 }]}>
+                    No matching results.
+                  </Text>
               }
             </ScrollView>
           </Animated.View>
