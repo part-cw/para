@@ -389,7 +389,7 @@ const SearchableDropdown: React.FC<SearchableDropdownProps> = ({
             <View style={styles.iconContainer}>
               { showClearIcon &&
                 <IconButton
-                  icon="close-circle-outline"
+                  icon="close"
                   size={25}
                   style={styles.clearIcon}
                   iconColor="rgb(234, 150, 150)"
