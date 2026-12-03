@@ -211,7 +211,7 @@ export default function RiskDisplay() {
                   </View>
                 }
                 containerStyle={{alignItems: 'center'}}
-                expandable={true}
+                expandable={false}
               >
                 <View style={{ alignSelf: 'stretch' }}>
                   <Text style={{ fontSize: 14, fontWeight: 'bold', letterSpacing: 1, marginBottom: 8 }}>
@@ -254,7 +254,7 @@ export default function RiskDisplay() {
                   textColor={colors.onTertiary}
                   onPress={() => setShowInterpretationModal(true)}
                 >
-                  More Info
+                  Elevate Risk Level
                 </Button>
               </RiskCard>
             
