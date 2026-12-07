@@ -294,8 +294,10 @@ export default function DischargeDataScreen() {
         setShowDeceasedModal(false)
         setLoading(true);
 
-        await completeDischarge();
-        await attemptSendToEchis(patientId);
+        const { riskAssessment } =await completeDischarge();
+        if (riskAssessment.discharge?.riskCategory !== 'Low') {
+            await attemptSendToEchis(patientId);
+        }
         // TODO reopen modal on storage error?
 
         setLoading(false)
@@ -606,7 +608,9 @@ export default function DischargeDataScreen() {
             try {
                 setIsSubmitting(true);
                 const { riskAssessment, medicalConditions } = await completeDischarge();
-                await attemptSendToEchis(patientId);
+                if (riskAssessment.discharge?.riskCategory !== 'Low') {
+                    await attemptSendToEchis(patientId);
+                }
                 router.push({
                     pathname: '/riskDisplay',
                     params: {
